@@ -263,8 +263,23 @@ mount(Component);
     if (!s) { s = document.createElement('p'); s.setAttribute('role', 'status'); s.style.cssText = 'margin:0;font-size:15px'; form.appendChild(s); }
     s.textContent = text; s.style.display = 'block';
   }
+  // An advice request is saved to the sheet; if that fails, it opens as an email instead.
+  function askAdvice(form) {
+    var el = form.elements, button = form.querySelector('[type="submit"]');
+    var data = new URLSearchParams({ source: 'advice', advice_email: el.email.value, fullname: el.fullname.value, org: el.org.value, stage: el.stage.value, about: el.about.value });
+    button.disabled = true;
+    say(form, 'Sending…');
+    (URL_ ? fetch(URL_, { method: 'POST', body: data }).then(function (r) { return r.json(); }) : Promise.reject()).then(function (r) {
+      if (!r.ok || r.kind !== 'advice') throw 0;
+      form.reset(); say(form, 'Thanks. We have your request and will be in touch.');
+    }).catch(function () {
+      location.href = 'mailto:' + US + '?subject=' + encodeURIComponent('Advisory service request') + '&body=' + encodeURIComponent('Name: ' + el.fullname.value + '\nEmail: ' + el.email.value + '\nOrganisation: ' + el.org.value + '\nIDEAL stage: ' + el.stage.value + '\n\n' + el.about.value);
+      say(form, 'Your email app will open with your request ready to send.');
+    }).then(function () { button.disabled = false; });
+  }
   document.addEventListener('submit', function (e) {
     var form = e.target, join = !!form.closest('#join');
+    if (form.elements.fullname && form.elements.about) { e.preventDefault(); e.stopImmediatePropagation(); askAdvice(form); return; }
     if (!join && !(form.closest('footer') && form.elements.email)) return;
     if (!URL_ && !join) return;
     e.preventDefault(); e.stopImmediatePropagation();
