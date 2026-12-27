@@ -229,7 +229,7 @@ mount(Component);
     say(form, 'Sending…');
     fetch(URL_, { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) throw 0;
-      form.reset(); say(form, 'Thanks for joining. Check your inbox.');
+      form.reset(); say(form, join ? 'Thanks for joining. Check your inbox.' : 'Thanks. You are signed up for updates.');
     }).catch(function () { say(form, 'That did not go through. Please email ' + US + '.'); }).then(function () { button.disabled = false; });
   }, true);
 })();
