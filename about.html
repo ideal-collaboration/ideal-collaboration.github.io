@@ -183,7 +183,7 @@ class Component extends DCLogic {
 renderVals() { var app = this; return Object.assign({}, this.pageVals(), { barShow: this.state && this.state.barClosed ? 'none' : 'flex', closeBar: function () { app.setState({ barClosed: true }); }, sentShow: this.state && this.state.sent ? 'block' : 'none', keepUp: function (e) { e.preventDefault(); var v = e.target.elements.email.value; app.setState({ sent: true }); window.location.href = 'mailto:idealinnovationukcic@gmail.com?subject=' + encodeURIComponent('Keep me up to date') + '&body=' + encodeURIComponent('Please send IDEAL updates to ' + v); } }); }
 pageVals() {
 var self = this, st = this.state || {}, open = st.open || {};
-function card(m) { var k = m[0]; return { name: m[0], role: m[1], photo: m[2], profile: m[0] === "Hani Marcus" ? "hani-marcus.html" : "peter-mcculloch.html", open: !!open[k], label: open[k] ? 'Close' : 'View biography', toggle: function () { var o = Object.assign({}, (self.state || {}).open); o[k] = !o[k]; self.setState({ open: o }); } }; }
+function card(m) { var k = m[0]; return { name: m[0], role: m[1], photo: m[2], profile: m[0] === "Hani Marcus" ? "hani-marcus.html?from=about" : "peter-mcculloch.html?from=about", open: !!open[k], label: open[k] ? 'Close' : 'View biography', toggle: function () { var o = Object.assign({}, (self.state || {}).open); o[k] = !o[k]; self.setState({ open: o }); } }; }
 return { menu: !!st.menu, toggleMenu: function () { self.setState({ menu: !(self.state || {}).menu }); }, lead: [["Hani Marcus", "Chair", "images/d580a2b9.jpg"], ["Peter McCulloch", "Past Chair", "images/76b220ca.png"]].map(card) };
 }
 }

@@ -172,6 +172,7 @@ function mount(Logic) {
   if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
 }
 </script>
+<script src="profile-from.js"></script>
 <script>
 class Component extends DCLogic { renderVals() { var app = this; return Object.assign({}, this.pageVals(), { barShow: this.state && this.state.barClosed ? 'none' : 'flex', closeBar: function () { app.setState({ barClosed: true }); }, sentShow: this.state && this.state.sent ? 'block' : 'none', keepUp: function (e) { e.preventDefault(); var v = e.target.elements.email.value; app.setState({ sent: true }); window.location.href = 'mailto:idealinnovationukcic@gmail.com?subject=' + encodeURIComponent('Keep me up to date') + '&body=' + encodeURIComponent('Please send IDEAL updates to ' + v); } }); }
 pageVals() { return {}; } }
